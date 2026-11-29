@@ -1,5 +1,3 @@
-from os import rename
-
 import pandas as pd
 import random
 new_data_frame = pd.DataFrame()
