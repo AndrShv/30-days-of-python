@@ -1,5 +1,7 @@
-import pandas as pd
+from os import rename
 
+import pandas as pd
+import random
 new_data_frame = pd.DataFrame()
 
 data = pd.read_csv('orders.csv')
@@ -61,7 +63,7 @@ data[~data["status"].isin(["Доставлен"])]
 }")
 
 
-print(f"Data before the alteration with customer_id 'CUST_XXX': \n {
+print(f"Data before the alteration with customer_id 'CUST_XXX' and with city 'Львов': \n {
 data[
     (data["customer_id"] == "CUST_008")  &
     (data["city"] == "Львов") 
@@ -77,3 +79,40 @@ data[
     (data["city"] == "Львов") 
 ]
 }")
+
+
+print(f"Data before the alteration with customer_id 'CUST_XXX' and with product 'Наушники': \n {
+data[
+    (data["customer_id"] == "CUST_008")  &
+    (data["city"] == "Львов") 
+]
+}")
+changed_data_by_customer_id = data.loc[
+    (data["customer_id"] == "CUST_011") &
+    (data["product"] == "Наушники"), "product"] = "Телевизор"
+print(f"Data after the alteration with customer_id 'CUST_XXX' and with product 'Наушники': \n {
+data[
+    (data["customer_id"] == "CUST_011")  &
+    (data["product"] == "Телевизор") 
+]
+}")
+
+# Удаляет строку с номером Х
+print(f"drop a data with row X: \n {data.drop(3)}")
+
+# Удаляет все что содержит null/na
+print(data.dropna())
+
+
+# Удаляет повторные заказы одного и того же товара одним и тем же клиентом
+print(f"Dropping the duplicates: \n{data.drop_duplicates(subset=["customer_id", "product"])}")
+
+
+print(f"Filling all order_id are null: \n {data.fillna(
+    {"order_id": random.randint(1000, 1101)}
+)}")
+
+
+print(f"Renamed column: \n {data.rename(columns={"total_amount" : "price"})}")
+
+print(data.groupby("customer_id")["product"].count().sort_values(ascending=False).to_dict())
