@@ -23,7 +23,7 @@ data_between_date = len(data[
                             (data["order_date"].between("2026-03-01", "2026-03-31")) &
                             (data["total_amount"] > 1000)
                             ])
-print(f"Date between date and sorted by total amount: \n {data_between_date}")
+print(f"Date between date and sortexd by total amount: \n {data_between_date}")
 
 
 
