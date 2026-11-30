@@ -19,11 +19,12 @@ summary_columns = ["city", "category", "max_order", "avg_order_amount"]
 
 sorted_data = archive_data.groupby(archive_columns, as_index=False).agg(
     order_date=("order_date", "count"),
-    unique_product=("product", "count"),
-    unique_customers=("customer_id", "count"),
+    unique_product=("product", "nunique"),
+    unique_customers=("customer_id", "nunique"),
     min_order_amount=("total_amount", "min"),
     max_order=("total_amount", "max"),
     avg_order_amount=("total_amount", "mean"),
+    # имя_новой_колонки=("исходная_колонка_из_archive_data", "что_с_ней_сделать")
 )
 
 summary = sorted_data.sort_values(by=["avg_order_amount", "category"], ascending=False).head(10)
@@ -39,3 +40,31 @@ sorted_delivered_data = delivered_data.groupby("customer_id").agg(
 )
 output_data = sorted_delivered_data.sort_values(by="avg_amount", ascending=False).head(10)
 print(f"\n{output_data[["products", "unique_cities"]]}")
+
+
+
+
+active_orders = data[data["status"] != "Отменен"].copy()
+active_orders["order_date"] = pd.to_datetime(active_orders["order_date"])
+
+# Группировка по месяцам
+monthly_sales = (active_orders.groupby(active_orders["order_date"].dt.to_period("M"), as_index=False).agg(
+        orders_count=("order_id", "count"),
+        total_qty=("quantity", "sum"),
+        total_revenue=("total_amount", "sum"),
+        avg_order=("total_amount", "mean"),
+    )
+)
+monthly_sales["avg_order"] = monthly_sales["avg_order"].round(2)
+print("Продажи по месяцам:\n", monthly_sales)
+
+# Группировка по неделям (понедельник-воскресенье)
+weekly_sales = (active_orders.groupby(active_orders["order_date"].dt.to_period("W"), as_index=False).agg(
+        orders_count=("order_id", "count"),
+        total_revenue=("total_amount", "sum"),
+    )
+)
+print("\nПродажи по неделям:\n", weekly_sales.head(10))
+
+
+# "D" - day, "M" - month, "W" - week, "Q" - quarter, "Y" - year
