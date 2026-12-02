@@ -1,8 +1,9 @@
 from pathlib import Path
 import pandas as pd
 
-csv_path = Path(__file__).parent / "orders.csv"
-data = pd.read_csv(csv_path)
+BASE_DIR = Path(__file__).parent
+CSV_DIR = BASE_DIR / "csv"
+data = pd.read_csv(CSV_DIR / "orders.csv")
 
 accessories_high_amount = data[
     (data["total_amount"] > 150) &

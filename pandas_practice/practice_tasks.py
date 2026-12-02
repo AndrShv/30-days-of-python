@@ -1,6 +1,9 @@
-import pandas as pd
+from pathlib import Path
 
-data = pd.read_csv('orders.csv')
+import pandas as pd
+BASE_DIR = Path(__file__).parent
+CSV_DIR = BASE_DIR / "csv"
+data = pd.read_csv(CSV_DIR / "orders.csv")
 
 # Задача 1. Выгодные заказы в конкретном городе
 # 1) Найди все заказы в Харькове

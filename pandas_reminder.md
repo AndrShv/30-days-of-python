@@ -63,7 +63,7 @@ weekly_sales = (
 
 ## 3. Объединение таблиц: `merge`, `concat`, `join`
 
-В реальных задачах данные часто находятся в нескольких файлах: `orders.csv`, `customers.csv`, `products.csv`.
+В реальных задачах данные часто находятся в нескольких файлах: `orders.csv`, `customers1.csv`, `products.csv`.
 
 ```python
 orders_with_customers = pd.merge(
