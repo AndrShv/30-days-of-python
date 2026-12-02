@@ -4,21 +4,15 @@ import pandas as pd
 csv_path = Path(__file__).parent / "orders.csv"
 data = pd.read_csv(csv_path)
 
-orders_per_customer = (
-    data.groupby("customer_id")["product"]
-    .count()
-    .sort_values(ascending=False)
-    .to_dict()
-)
-print(orders_per_customer)
+
 
 archive_data = data[data["status"] != "Отменен"]
 archive_columns = ["city", "category"]
 
-summary_columns = ["city", "category", "max_order", "avg_order_amount"]
+summary_columns = ["order_date", "max_order", "avg_order_amount"]
 
 sorted_data = archive_data.groupby(archive_columns, as_index=False).agg(
-    order_date=("order_date", "count"),
+    order_date=("order_date", lambda s: list(s.dropna())),
     unique_product=("product", "nunique"),
     unique_customers=("customer_id", "nunique"),
     min_order_amount=("total_amount", "min"),
@@ -26,6 +20,7 @@ sorted_data = archive_data.groupby(archive_columns, as_index=False).agg(
     avg_order_amount=("total_amount", "mean"),
     # имя_новой_колонки=("исходная_колонка_из_archive_data", "что_с_ней_сделать")
 )
+sorted_data["avg_order_amount"] = sorted_data["avg_order_amount"].round(2)
 
 summary = sorted_data.sort_values(by=["avg_order_amount", "category"], ascending=False).head(10)
 print(summary[summary_columns])
@@ -68,3 +63,22 @@ print("\nПродажи по неделям:\n", weekly_sales.head(10))
 
 
 # "D" - day, "M" - month, "W" - week, "Q" - quarter, "Y" - year
+monthly_sales_data = data[
+    (~data["status"].isin(["Отменен"]))
+].copy()
+
+monthly_sales_data["order_date"] = pd.to_datetime(monthly_sales_data["order_date"])
+
+
+monthly_sales_data_summary = monthly_sales_data.groupby(
+    monthly_sales_data["order_date"].dt.to_period("M")).agg(
+    orders_count=("order_id", "count"),
+    unique_customers=("customer_id", "nunique"),
+    unique_cities=("city", "nunique"),
+    total_revenue=("total_amount", "sum"),
+    avg_order_price=("total_amount", "mean"),
+)
+monthly_sales_data_summary["avg_order_price"] = monthly_sales_data_summary["avg_order_price"].round(2)
+sorted_summary = monthly_sales_data_summary.sort_values(by="total_revenue", ascending=False)
+sorted_summary_columns = ["total_revenue", "avg_order_price"]
+print(f"Sorted monthly_sales_data_summary: \n{sorted_summary[sorted_summary_columns]}")

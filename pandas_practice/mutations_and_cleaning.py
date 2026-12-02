@@ -11,11 +11,9 @@ print(
 )
 
 data.loc[
-    (data["customer_id"] == "CUST_008")
-    & (data["city"] == "Львов")
-    & (data["status"] == "Доставлен"),
-    "status",
-] = "В пути"
+    (data["customer_id"] == "CUST_008") &
+    (data["city"] == "Львов") &
+    (data["status"] == "Доставлен"), "status",] = "В пути"
 
 print(
     "Data after alteration of status for 'CUST_008' in 'Львов':\n",
@@ -23,9 +21,8 @@ print(
 )
 
 data.loc[
-    (data["customer_id"] == "CUST_011") & (data["product"] == "Наушники"),
-    "product",
-] = "Телевизор"
+    (data["customer_id"] == "CUST_011") &
+    (data["product"] == "Наушники"), "product",] = "Телевизор"
 
 print(
     "Data after alteration of product for 'CUST_011':\n",
