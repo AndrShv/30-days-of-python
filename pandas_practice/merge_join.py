@@ -40,3 +40,14 @@ print(f"Columns in merged_orders_customers: \n{merged_orders_customers.columns.t
 
 
 print(f"Columns in merged_orders_customers_products: \n{merged_orders_customers_products[columns].head(10)}")
+
+
+
+inner_orders_customers = pd.merge(orders, customers, on="customer_id", how="inner", suffixes=("_order", "_customer"))
+inner_product_orders_customers = pd.merge(inner_orders_customers, products, on="product_id", how="inner", suffixes=("", "_product"))
+print(f"{len(merged_orders_customers_products)} & {len(inner_product_orders_customers)}")
+filtered_merged_orders_customers_products = merged_orders_customers_products[
+    (merged_orders_customers_products["full_name"].isna() |
+     merged_orders_customers_products["product_name"].isna()
+)]
+print(f"Filtered merged_orders_customers_products with NaN values:\n{filtered_merged_orders_customers_products[columns]}")
