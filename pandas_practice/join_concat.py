@@ -64,12 +64,23 @@ print(f"Filtered joined orders:\n{filter_joined_orders.head(5)}")
 
 fst_order_part = orders[0:5]
 snd_order_part = orders[5:10]
+summary_order_columns =  ["order_id", "status", "total_amount"]
+
+
 divided_orders  = pd.concat(
     objs = [fst_order_part, snd_order_part],
     keys = ["first_half", "second_half"],
-    names=["part", "orig_index"],
+    names=["parts", "orig_index"],
 )
-summary_order_columns =  ["order_id", "status", "total_amount"]
-print(f"Divided orders:\n{divided_orders.loc[:, summary_order_columns]}")
+
+# .loc[строки, столбцы]:
+# 1) df.loc[x] -> поиск по строкам.
+# 2) df.loc[:, y] -> поиск по столбцам.
+# 3) df.loc[x, y] -> поиск по строкам и столбцам.
+# 4) df.loc[x, :] -> поиск по строкам и всем столбцам.
+print(f"First half of orders:\n{divided_orders.loc["first_half"]}")
+print(f"Second half of orders:\n{divided_orders.loc["second_half"]}")
+print(f"First half of orders with selected columns:\n{divided_orders.loc['first_half', summary_order_columns]}")
+print(f"Second half of orders with selected columns:\n{divided_orders.loc['second_half', summary_order_columns]}")
 
 
