@@ -51,3 +51,15 @@ filtered_merged_orders_customers_products = merged_orders_customers_products[
      merged_orders_customers_products["product_name"].isna()
 )]
 print(f"Filtered merged_orders_customers_products with NaN values:\n{filtered_merged_orders_customers_products[columns]}")
+
+
+
+
+all_orders = pd.concat([orders[0:5], orders[5:10]],
+                       keys = ["batch_1", "batch_2"],
+                       names = ["source_batch", "row_idx"],
+                       ignore_index=False)
+print("Строк после concat по строкам:", len(all_orders))
+print(all_orders[["order_id", "order_date", "total_amount"]].head(10))
+fst_part = all_orders.loc["batch_1"]
+print(f"batch_1:\n{fst_part[["order_id", "order_date", "total_amount"]]}")
