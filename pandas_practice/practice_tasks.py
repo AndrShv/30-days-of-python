@@ -50,17 +50,33 @@ print(f"data: \n{data_with_the_biggest_discount_money[columns].sort_values(by = 
 
 
 categorization_of_inventory_and_revenue = pd.merge(orders, customers,  on="customer_id", how="left", suffixes=("_inv", "_revenue"))
-conditions = [
-    categorization_of_inventory_and_revenue["total_amount"] >= 15000,
-    categorization_of_inventory_and_revenue["total_amount"] >= 5000,
-    categorization_of_inventory_and_revenue["total_amount"] >= 1000,
-]
 choices = ["High", "Mid", "Low"]
-categorization_of_inventory_and_revenue["order_tier"] = np.select(conditions, choices, default="Other")
 
+
+filtered_categorization_of_inventory_and_revenue = np.where(
+    categorization_of_inventory_and_revenue["total_amount"] >= 15000, "High",
+    np.where(
+        categorization_of_inventory_and_revenue["total_amount"] >= 5000, "Mid", "Low")
+)
 sorted_categorization_of_inventory_and_revenue = categorization_of_inventory_and_revenue.groupby("order_tier").agg(
     total_amount_sum=("total_amount", "sum"),
     avg_amount=("total_amount", "mean"),
 ).sort_values(by="total_amount_sum", ascending=False)
 
 print(f"sorted_categorization_of_inventory_and_revenue: \n{sorted_categorization_of_inventory_and_revenue.loc[choices]}")
+
+
+
+filtered_orders_by_status = data[(
+    data["status"] != "Отменен"
+)]
+
+numpy_arr = filtered_orders_by_status[["unit_price", "quantity", "total_amount"]].to_numpy()
+print(f"columns: \n{filtered_orders_by_status.columns}")
+expected = filtered_orders_by_status["unit_price"] * filtered_orders_by_status["quantity"]
+diff = np.abs(numpy_arr[:, 2] - expected)
+print(f"diff: \n{diff[:10]}")
+indices = np.where(diff > 0)[0]
+print(f"Indices of rows with mismatched values: \n{indices[:10]}")
+print(f"indices type: \n{type(indices)}")
+print(f"Rows with mismatched values: \n{filtered_orders_by_status.iloc[indices[:10]]}")
