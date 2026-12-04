@@ -1,6 +1,11 @@
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
+
+from pandas_practice.filtering import sorted_data_by_products_amount_date
+from pandas_practice.merge_join import customers, orders
+
 BASE_DIR = Path(__file__).parent
 CSV_DIR = BASE_DIR / "csv"
 data = pd.read_csv(CSV_DIR / "orders.csv")
@@ -40,3 +45,22 @@ columns = ["order_id", "product", "discount", "discount_money", "total_amount"]
 
 print(f"data: \n{data_with_the_biggest_discount_money[columns].sort_values(by = "discount_money", ascending=False).head()}")
 
+
+
+
+
+categorization_of_inventory_and_revenue = pd.merge(orders, customers,  on="customer_id", how="left", suffixes=("_inv", "_revenue"))
+conditions = [
+    categorization_of_inventory_and_revenue["total_amount"] >= 15000,
+    categorization_of_inventory_and_revenue["total_amount"] >= 5000,
+    categorization_of_inventory_and_revenue["total_amount"] >= 1000,
+]
+choices = ["High", "Mid", "Low"]
+categorization_of_inventory_and_revenue["order_tier"] = np.select(conditions, choices, default="Other")
+
+sorted_categorization_of_inventory_and_revenue = categorization_of_inventory_and_revenue.groupby("order_tier").agg(
+    total_amount_sum=("total_amount", "sum"),
+    avg_amount=("total_amount", "mean"),
+).sort_values(by="total_amount_sum", ascending=False)
+
+print(f"sorted_categorization_of_inventory_and_revenue: \n{sorted_categorization_of_inventory_and_revenue.loc[choices]}")
