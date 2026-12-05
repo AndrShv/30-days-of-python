@@ -3,7 +3,6 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-from pandas_practice.filtering import sorted_data_by_products_amount_date
 from pandas_practice.merge_join import customers, orders
 
 BASE_DIR = Path(__file__).parent
@@ -50,10 +49,11 @@ print(f"data: \n{data_with_the_biggest_discount_money[columns].sort_values(by = 
 
 
 categorization_of_inventory_and_revenue = pd.merge(orders, customers,  on="customer_id", how="left", suffixes=("_inv", "_revenue"))
+
 choices = ["High", "Mid", "Low"]
 
 
-filtered_categorization_of_inventory_and_revenue = np.where(
+categorization_of_inventory_and_revenue["order_tier"] = np.where(
     categorization_of_inventory_and_revenue["total_amount"] >= 15000, "High",
     np.where(
         categorization_of_inventory_and_revenue["total_amount"] >= 5000, "Mid", "Low")
@@ -78,5 +78,29 @@ diff = np.abs(numpy_arr[:, 2] - expected)
 print(f"diff: \n{diff[:10]}")
 indices = np.where(diff > 0)[0]
 print(f"Indices of rows with mismatched values: \n{indices[:10]}")
-print(f"indices type: \n{type(indices)}")
 print(f"Rows with mismatched values: \n{filtered_orders_by_status.iloc[indices[:10]]}")
+
+
+
+order_sorted_by_status = data[~data["status"].isin(["Отменен"])]
+
+
+filtered_order_sorted_by_status = order_sorted_by_status.groupby(
+    by=[order_sorted_by_status["city"], order_sorted_by_status["category"]]).agg(
+    total_amount_sum=("total_amount", "sum")
+).unstack(fill_value=0)
+
+
+print(f"filtered_order_sorted_by_status: \n{filtered_order_sorted_by_status.head()}")
+mat = filtered_order_sorted_by_status.to_numpy()
+print(f"mat: \n{mat[:10]}")
+
+city_totals = np.sum(mat, axis=1, keepdims=True)
+safe_cities= np.where(city_totals > 0, city_totals, 1)
+mat_filtered = {
+    "sum_of_every_city": np.sum(mat, axis=1),
+    "sum_of_every_category": np.sum(mat, axis=0),
+    "top_city_idx": int(np.argmax(np.sum(mat, axis=1))),
+    "nominal_matrix": np.where(city_totals > 0, mat / safe_cities, 0.0),
+}
+print(f"mat_filtered:\n{mat_filtered}")
