@@ -12,7 +12,7 @@ if len(widths) != len(colors):
 
 
 # nrows = количество строк, ncols = количество столбцов
-fig, (ax1, ax2) = plt.subplots(1,2, figsize=(10, 5))
+fig, (ax1, ax2) = plt.subplots(1,3, figsize=(10, 5))
 bar1 = ax1.bar(
     categories,
     values,
@@ -32,6 +32,7 @@ bar2 = ax2.barh(
     linewidth=1.2,
     alpha=0.85,
 )
+
 ax1.set(xlabel='Categories', ylabel='Values', title='Vertical Bar Chart Example')
 ax1.grid(axis='y', linestyle='--', alpha=0.6)
 
