@@ -8,7 +8,7 @@ product_c = [35, 20, 25]
 colors = ["blue", "red", "green"]
 x = np.arange(len(categories))
 width = 0.25
-fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(10, 5))
+fig, ax = plt.subplots(figsize=(10, 5))
 bar1 = plt.bar(
     x - width,
     product_a,
@@ -39,19 +39,14 @@ bar3 = plt.bar(
     edgecolor='black',
     alpha=0.85,
 )
+ax.set(xlabel='x', ylabel='y', title='Bar Chart Example')
+ax.grid( True, alpha=0.5, linestyle='--', color='k', axis="y",)
 
-ax1.set(xlabel='x', ylabel='y', title='Bar1 Bar Chart Example')
-ax1.grid(True, alpha=0.5, linestyle='--', color='k')
-
-ax2.set(xlabel='x', ylabel='y', title='Bar2 Bar Chart Example')
-ax2.grid(True, alpha=0.5, linestyle='--', color='k')
-
-ax3.set(xlabel='x', ylabel='y', title='Bar3 Bar Chart Example')
-ax3.grid(True, alpha=0.5, linestyle='--', color='k')
-
+fig.tight_layout()
 
 plt.xlabel("Categories")
 plt.ylabel("Values")
+plt.xticks(x, categories)
 plt.title("Grouped Bar Chart")
 plt.legend()
 plt.show()
