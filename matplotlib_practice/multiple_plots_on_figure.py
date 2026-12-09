@@ -5,9 +5,8 @@ np.random.seed(50)
 data1 = np.random.normal(100, 15, 1000)
 data2 = np.random.normal(120, 15, 1000)
 x = np.linspace(0, 10, 100)
-
-fig, axes = plt.subplots(2, 2, figsize=(10, 5))
 # Массив 2*2
+fig, axes = plt.subplots(2, 2, figsize=(10, 5))
 fig.suptitle('Histogram', fontsize=20, fontweight='bold')
 
 line1 = axes[0, 0].plot(
