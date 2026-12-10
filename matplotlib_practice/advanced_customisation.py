@@ -52,8 +52,8 @@ ax[1].annotate(
         linewidth=2
     ),
     fontsize=10,
-    color="lime",
-    fontweight="arrial"
+    color="indigo",
+    fontweight="bold"
 )
 
 
@@ -95,11 +95,23 @@ ax[0].set(
     yticks=np.arange(-1.0, 1.25, 0.5),
 )
 ax[0].set_title("Annotated Sin Plot", fontsize=14, fontweight="bold", color="pink")
-ax[0].legend(loc="best")
+ax[0].legend(loc="best",
+             frameon=True,
+             fancybox=True,
+             shadow=True,
+             fontsize=10,
+             title="Sin Plot"
+             )
 ax[0].grid(True, alpha=0.3)
 
 ax[1].set_title("Annotated Cos p")
-ax[1].legend(True, loc="best")
+ax[1].legend(loc="best",
+             frameon=True,
+             fancybox=True,
+             shadow=True,
+             fontsize=10,
+             title="Cos Plot"
+             )
 ax[1].grid(True, alpha=0.3)
 
 fig.tight_layout()
