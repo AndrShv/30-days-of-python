@@ -24,8 +24,7 @@ print(
     all_sales.groupby("product")["profit"].agg(["count", "min", "mean", "max"]),
 )
 
-grouped_sales = (
-    all_sales.groupby("product")
+grouped_sales = (all_sales.groupby("product")
     .agg(
         total_orders_sum=("quantity", "sum"),
         profit_for_users_min=("profit", "min"),
