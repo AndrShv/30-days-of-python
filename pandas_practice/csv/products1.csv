@@ -1,0 +1,8 @@
+product_id,product_name,category,brand,cost_price
+PROD_001,Ноутбук Pro 14,Электроника,TechLine,21000
+PROD_002,Монитор 27 IPS,Электроника,ViewMax,10200
+PROD_003,Механическая клавиатура,Периферия,KeyForge,2600
+PROD_004,Офисное кресло Ergo,Мебель,ComfortSit,6400
+PROD_005,Беспроводная мышь,Периферия,KeyForge,650
+PROD_006,Настольная лампа LED,Освещение,Lumina,1700
+PROD_007,Веб-камера FullHD,Периферия,ViewMax,450
