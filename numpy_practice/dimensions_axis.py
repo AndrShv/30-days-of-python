@@ -60,9 +60,6 @@ print(f"Example: World 0, Column 0 sum is "
       f" = {sum_axis1_3d[0, 0]}\n")
 
 
-
-
-
 # axis=2: идем слева направо ПО СТОЛБЦАМ -> получаем сумму каждой СТРОКИ внутри миров
 sum_axis2_3d = np.sum(matrix_3d, axis=2)
 print(f"axis=2 (across columns -> row sums): \n {sum_axis2_3d} -> shape: {sum_axis2_3d.shape}")
