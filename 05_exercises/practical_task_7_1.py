@@ -49,6 +49,43 @@ ax1.grid(axis='y', linestyle='--', alpha=0.6)
 ax1.legend(loc="best")
 
 
+width = 0.2
+bar2_1 = ax2.bar(
+    x_position-width,
+    summary_data_for_bar2["mean_rating"],
+    color="red",
+    width=width,
+    edgecolor="black",
+    alpha=0.7,
+    linewidth=0.5,
+    label="AVG Rating",
+)
+bar2_2 = ax2.bar(
+    x_position,
+    summary_data_for_bar2["min_rating"],
+    color="orange",
+    width=width,
+    edgecolor="black",
+    alpha=0.7,
+    linewidth=0.2,
+    label="MIN Rating",
+)
+bar2_3 = ax2.bar(
+    x_position+width,
+    summary_data_for_bar2["max_rating"],
+    color="purple",
+    width=width,
+    edgecolor="black",
+    alpha=0.7,
+    linewidth=0.5,
+    label="MAX Rating",
+)
+
+ax2.set(xlabel="Payment Method", ylabel="Rating", title="Рейтинг по способам оплаты")
+ax2.set_xticks(x_position, labels=summary_data_for_bar2.index, rotation=45)
+ax2.grid(axis="y", linestyle="--", alpha=0.6)
+ax2.legend(loc="upp")
+
 
 fig.tight_layout()
 plt.show()
