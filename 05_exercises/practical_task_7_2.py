@@ -44,8 +44,42 @@ pie_chart = ax1.pie(
 
 
 )
-ax1.set_title("Sales Distribution by Cities", fontsize=14, fontweight="bold")
 
+
+rating_by_city = grouped_data["avg_rating"]
+
+
+line_chart = ax2.plot(
+    rating_by_city.index,
+    rating_by_city.values,
+    label="AVG rating by City",
+    color=all_colors[4],
+    linewidth=1.2,
+    linestyle="--",
+)
+
+x = int(np.argmax(rating_by_city.values))
+y = float(rating_by_city.max())
+
+max_point = ax2.annotate(
+    text=f"MAX: {y:.2f}",
+    xy=(x, y),
+    xytext=(25, -25),
+    textcoords="offset points",
+    ha="center",
+    arrowprops=dict(
+        arrowstyle="->",
+        color="orange",
+        linewidth=2,
+    ),
+    fontsize=10,
+    color="green",
+    fontweight="bold",
+)
+ax2.set(xlabel='city', ylabel='rating', title='AVG rating by City')
+ax2.grid(True, linestyle='--', alpha=0.7)
+ax2.legend(loc='best')
+ax1.set_title("Sales Distribution by Cities", fontsize=14, fontweight="bold")
 fig.tight_layout()
 
 plt.show()
